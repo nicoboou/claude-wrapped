@@ -1,0 +1,11 @@
+{
+  "name": "claude-year-in-review",
+  "owner": { "name": "nicoboou" },
+  "plugins": [
+    {
+      "name": "claude-year-in-review",
+      "source": "./",
+      "description": "Generate a shareable Claude Code Year in Review poster from your local history."
+    }
+  ]
+}

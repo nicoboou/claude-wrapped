@@ -1,0 +1,6 @@
+# Personal posters stay local
+*.png
+!docs/preview.png
+*.jsonl
+node_modules/
+.DS_Store

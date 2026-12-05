@@ -1,0 +1,10 @@
+{
+  "name": "claude-year-in-review",
+  "version": "1.0.0",
+  "description": "Generate a shareable Claude Code Year in Review poster from your local history.",
+  "author": { "name": "nicoboou" },
+  "homepage": "https://github.com/nicoboou/claude-year-in-review",
+  "repository": "https://github.com/nicoboou/claude-year-in-review",
+  "license": "MIT",
+  "keywords": ["year-in-review", "wrapped", "stats"]
+}

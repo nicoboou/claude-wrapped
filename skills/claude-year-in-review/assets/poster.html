@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Claude Code Year in Review</title>
+<style>
+  @font-face { font-family: Sans; font-weight: 100 1000; src: url("data:font/woff2;base64,{{sans}}") format("woff2"); }
+  @font-face { font-family: Mono; src: url("data:font/woff2;base64,{{mono}}") format("woff2"); }
+  :root { --bg: #191814; --panel: #22211c; --ink: #f4f1ea; --muted: #a9a497; --line: #3b3932; --bar: #8d887b; --accent: #e07b55; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: Sans, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  main {
+    width: 1080px; height: 1920px; padding: 56px 60px 52px; display: flex; flex-direction: column; gap: 26px;
+    background: radial-gradient(1100px 760px at 92% 6%, #2c2219 0%, transparent 60%), var(--bg);
+  }
+  .mono { font-family: Mono, monospace; }
+  .accent { color: var(--accent); }
+  [data-fit] { display: block; white-space: nowrap; overflow: hidden; }
+  [hidden] { display: none !important; }
+  header { display: flex; justify-content: space-between; align-items: center; font-size: 22px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); }
+  header b { color: var(--ink); font-weight: 800; letter-spacing: 3px; }
+  header b span { color: var(--accent); }
+
+  .hero { position: relative; height: 430px; display: flex; flex-direction: column; justify-content: center; }
+  .hero .art { position: absolute; right: -100px; top: -40px; width: 510px; height: 510px; z-index: 0; }
+  .hero > :not(.art) { position: relative; z-index: 1; width: 64%; }
+  .intro { font-size: 46px; line-height: 1.12; font-weight: 700; letter-spacing: -1.2px; }
+  .amount { font-size: 184px; line-height: 1; font-weight: 900; letter-spacing: -9px; margin: 10px 0 0 -6px; }
+  .unit { font-size: 84px; font-weight: 850; letter-spacing: -3.5px; line-height: 1; }
+  .usage { font-size: 21px; color: var(--muted); margin-top: 22px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .metric { padding: 22px 18px 20px 0; min-width: 0; }
+  .metric + .metric { padding-left: 26px; border-left: 1px solid var(--line); }
+  .metric:nth-child(4) { padding-left: 0; border-left: 0; }
+  .metric:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .metric b { font-size: 70px; font-weight: 850; letter-spacing: -3px; line-height: 1.05; }
+  .metric span { font-size: 19px; color: var(--muted); display: block; margin-top: 6px; }
+
+  section h2 { font-size: 22px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 16px; display: flex; justify-content: space-between; }
+  section h2 .mono { letter-spacing: 0; text-transform: none; font-weight: 400; font-size: 19px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .code .row > div { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
+  .code .row > div + div { border-left: 1px solid var(--line); padding-left: 26px; }
+  .code b { font-size: 92px; font-weight: 900; letter-spacing: -4px; line-height: 1; }
+  .code .row span { font-size: 20px; color: var(--muted); flex-shrink: 0; }
+  .lang { margin-top: 18px; display: flex; align-items: center; gap: 18px; font-size: 20px; color: var(--muted); }
+  .lang strong { color: var(--ink); font-size: 34px; font-weight: 800; letter-spacing: -1px; }
+  .lang .track { flex: 1; }
+  .missing b { font-size: 50px; letter-spacing: -1.5px; }
+  .missing p { color: var(--muted); font-size: 20px; margin-top: 8px; }
+
+  .track { height: 18px; background: var(--line); border-radius: 9px; overflow: hidden; display: block; }
+  .track i { display: block; height: 100%; background: var(--bar); border-radius: 9px; }
+  .track i.hot, .lang .track i { background: var(--accent); }
+  .tools ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .tools li { display: grid; grid-template-columns: 220px 1fr 110px; align-items: center; gap: 22px; font-size: 28px; font-weight: 750; letter-spacing: -.5px; }
+  .tools .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tools .count { font-family: Mono, monospace; font-size: 22px; font-weight: 400; color: var(--muted); text-align: right; }
+  .tools .empty { display: block; color: var(--muted); font-size: 22px; font-weight: 400; }
+
+  .peak { margin-top: auto; border-top: 2px solid var(--ink); padding-top: 26px; }
+  .peak .top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 18px; }
+  .peak .clock { font-size: 110px; font-weight: 900; letter-spacing: -5px; line-height: .95; }
+  .peak .top p { font-size: 20px; color: var(--muted); text-align: right; max-width: 52%; line-height: 1.45; }
+  svg text { fill: var(--muted); font: 19px Mono, monospace; }
+  footer { display: flex; justify-content: space-between; font-size: 16px; color: #6f6b61; }
+</style>
+</head>
+<body>
+<main>
+  <header><b>Claude Code <span>·</span> {{year}}</b><span>{{date}}</span></header>
+
+  <section class="hero">
+    <div class="art">{{orbit}}</div>
+    <p class="intro">{{intro}}</p>
+    <p class="amount accent" data-fit>{{amount}}</p>
+    <p class="unit">{{unit}}.</p>
+    <p class="usage mono" data-fit>{{usage}}</p>
+  </section>
+
+  <div class="grid">
+    <div class="metric"><b data-fit>{{prompts}}</b><span class="mono">{{promptLabel}}</span></div>
+    <div class="metric"><b data-fit>{{sessions}}</b><span class="mono">{{sessionLabel}}</span></div>
+    <div class="metric"><b data-fit>{{projects}}</b><span class="mono">{{projectLabel}}</span></div>
+    <div class="metric"><b data-fit>{{days}}</b><span class="mono">{{dayLabel}}</span></div>
+    <div class="metric"><b data-fit class="accent">{{streak}}</b><span class="mono">{{streakLabel}}</span></div>
+    <div class="metric"><b data-fit>{{model}}</b><span class="mono">{{modelLabel}}</span></div>
+  </div>
+
+  <section class="code">
+    <h2>Code shipped with Claude</h2>
+    <div {{codeHidden}}>
+      <div class="row">
+        <div><b data-fit class="accent">+{{added}}</b><span class="mono">lines added</span></div>
+        <div><b data-fit>{{removedSigned}}</b><span class="mono">lines removed</span></div>
+      </div>
+      <div class="lang"><strong>{{language}}</strong><span class="track"><i style="width: {{share}}%"></i></span><span class="mono">{{share}}% of additions</span></div>
+    </div>
+    <div class="missing" {{missingHidden}}><b>No recorded edits</b><p class="mono">Claude did not edit files in this history.</p></div>
+  </section>
+
+  <section class="tools">
+    <h2>Claude's toolbox <span class="mono">{{toolCalls}} {{toolLabel}}</span></h2>
+    <ul>{{toolRows}}</ul>
+  </section>
+
+  <section class="peak">
+    <h2>Your busiest hour <span class="mono">{{zone}}</span></h2>
+    <div class="top"><span class="clock accent">{{peak}}</span><p class="mono">{{peakLabel}}</p></div>
+    {{histogram}}
+  </section>
+
+  <footer class="mono"><span>Local stats · nothing left your machine</span><span>github.com/nicoboou/claude-year-in-review</span></footer>
+</main>
+<script>
+  document.fonts.ready.then(() => {
+    for (const el of document.querySelectorAll('[data-fit]')) {
+      let size = parseFloat(getComputedStyle(el).fontSize);
+      while (el.scrollWidth > el.clientWidth + 1 && size > 14) el.style.fontSize = (--size) + 'px';
+    }
+  });
+</script>
+</body>
+</html>
