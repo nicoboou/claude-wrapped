@@ -15,7 +15,7 @@ Make one 1080 × 1920 PNG from the local Claude Code history of this computer. A
 3. **Find the script.** It is `scripts/review.mjs`, next to this `SKILL.md`. If this skill is not on disk (for example, the user pasted the GitHub link), clone the repository to a temporary folder first:
 
    ```sh
-   git clone --depth 1 https://github.com/nicoboou/claude-year-in-review.git "${TMPDIR:-/tmp}/claude-year-in-review"
+   git clone --depth 1 https://github.com/nicoboou/claude-wrapped.git "${TMPDIR:-/tmp}/claude-wrapped"
    ```
 
 4. **Run it** with Node.js 18 or later:

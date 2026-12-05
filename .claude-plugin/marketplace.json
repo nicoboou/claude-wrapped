@@ -1,6 +1,8 @@
 {
-  "name": "claude-year-in-review",
-  "owner": { "name": "nicoboou" },
+  "name": "claude-wrapped",
+  "owner": {
+    "name": "nicoboou"
+  },
   "plugins": [
     {
       "name": "claude-year-in-review",

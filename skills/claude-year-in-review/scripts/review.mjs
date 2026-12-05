@@ -9,7 +9,7 @@ import { checkOutput, findBrowser, render } from './render.mjs';
 
 const HELP = `Claude Code Year in Review
 
-Usage: npx github:nicoboou/claude-year-in-review [options]
+Usage: npx github:nicoboou/claude-wrapped [options]
        node skills/claude-year-in-review/scripts/review.mjs [options]
 
   --year YYYY          Calendar year (default: this year, Jan 1 to today)

@@ -1,6 +1,8 @@
 <div align="center">
 
-# Claude Code · Year in Review
+# Claude Wrapped
+
+
 
 **How many tokens did you and Claude go through this year?**
 **What time of day do you prompt the most? How much code did you ship together?**
@@ -8,7 +10,7 @@
 Turn your local Claude Code history into one shareable 1080 × 1920 poster.
 One prompt. No install. Nothing leaves your machine.
 
-[![Tests](https://github.com/nicoboou/claude-year-in-review/actions/workflows/test.yml/badge.svg)](https://github.com/nicoboou/claude-year-in-review/actions/workflows/test.yml)
+[![Tests](https://github.com/nicoboou/claude-wrapped/actions/workflows/test.yml/badge.svg)](https://github.com/nicoboou/claude-wrapped/actions/workflows/test.yml)
 ![Node ≥ 18](https://img.shields.io/badge/node-%E2%89%A518-3c873a)
 ![Zero dependencies](https://img.shields.io/badge/dependencies-0-e07b55)
 [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -26,14 +28,14 @@ One prompt. No install. Nothing leaves your machine.
 Open **Claude Code** on the computer you use every day and paste this:
 
 ```text
-Use https://github.com/nicoboou/claude-year-in-review to generate my Claude Code Year in Review from my local history and show me the PNG.
+Use https://github.com/nicoboou/claude-wrapped to generate my Claude Code Year in Review from my local history and show me the PNG.
 ```
 
 <details>
 <summary>🇫🇷 En français</summary>
 
 ```text
-Utilise https://github.com/nicoboou/claude-year-in-review pour générer mon bilan Claude Code de l'année à partir de mon historique local et montre-moi le PNG.
+Utilise https://github.com/nicoboou/claude-wrapped pour générer mon bilan Claude Code de l'année à partir de mon historique local et montre-moi le PNG.
 ```
 
 </details>
@@ -47,14 +49,14 @@ Want another year? Add *"for 2025"* to the prompt.
 No Claude session needed. You need Node.js 18+ and Chrome, Edge, Brave or Chromium.
 
 ```sh
-npx github:nicoboou/claude-year-in-review
+npx github:nicoboou/claude-wrapped
 ```
 
 Or from a clone:
 
 ```sh
-git clone --depth 1 https://github.com/nicoboou/claude-year-in-review.git
-cd claude-year-in-review
+git clone --depth 1 https://github.com/nicoboou/claude-wrapped.git
+cd claude-wrapped
 npm run review
 ```
 
@@ -72,8 +74,8 @@ npm run review
 Install it once as a Claude Code plugin, then ask for your recap from any project:
 
 ```text
-/plugin marketplace add nicoboou/claude-year-in-review
-/plugin install claude-year-in-review@claude-year-in-review
+/plugin marketplace add nicoboou/claude-wrapped
+/plugin install claude-year-in-review@claude-wrapped
 ```
 
 Then just say: *"Generate my Claude Code year in review."*

@@ -1,17 +1,36 @@
 {
-  "name": "claude-year-in-review",
+  "name": "claude-wrapped",
   "version": "1.0.0",
   "description": "Turn your local Claude Code history into one shareable Year in Review poster (PNG). Nothing leaves your machine.",
   "type": "module",
-  "bin": { "claude-year-in-review": "skills/claude-year-in-review/scripts/review.mjs" },
-  "files": ["skills/", "LICENSE", "README.md"],
+  "bin": {
+    "claude-wrapped": "skills/claude-year-in-review/scripts/review.mjs",
+    "claude-year-in-review": "skills/claude-year-in-review/scripts/review.mjs"
+  },
+  "files": [
+    "skills/",
+    "LICENSE",
+    "README.md"
+  ],
   "scripts": {
     "review": "node skills/claude-year-in-review/scripts/review.mjs",
     "demo": "node skills/claude-year-in-review/scripts/review.mjs --demo",
     "test": "node --test test/history.test.mjs test/export.test.mjs"
   },
-  "engines": { "node": ">=18.17" },
-  "keywords": ["claude", "claude-code", "year-in-review", "wrapped", "skill", "plugin"],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "year-in-review",
+    "wrapped",
+    "skill",
+    "plugin"
+  ],
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/nicoboou/claude-year-in-review.git" }
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nicoboou/claude-wrapped.git"
+  }
 }

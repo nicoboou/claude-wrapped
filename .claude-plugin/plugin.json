@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "Generate a shareable Claude Code Year in Review poster from your local history.",
   "author": { "name": "nicoboou" },
-  "homepage": "https://github.com/nicoboou/claude-year-in-review",
-  "repository": "https://github.com/nicoboou/claude-year-in-review",
+  "homepage": "https://github.com/nicoboou/claude-wrapped",
+  "repository": "https://github.com/nicoboou/claude-wrapped",
   "license": "MIT",
   "keywords": ["year-in-review", "wrapped", "stats"]
 }
